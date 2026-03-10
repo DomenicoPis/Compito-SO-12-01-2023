@@ -12,8 +12,8 @@ void send_values(char *char_1, char *char_2, int queue){
     
     /* TODO: costruzione del messaggio da trasmettere */
 
-    m.carattere_minuscolo = char_1;
-    m.carattere_maiuscolo = char_2;
+    m.carattere_minuscolo = *char_1;
+    m.carattere_maiuscolo = *char_2;
     m.mtype = 1;
     
     /* TODO: invio messaggio */
@@ -48,8 +48,8 @@ void leggi_buffer(buffer * b, int sem_id, char *char_1, char *char_2, int queue)
 
     /* TODO: LETTURA dei caratteri sul buffer condiviso e conversione */
     
-    char_1 = b->car_minuscolo;
-    char_2 = b->car_maiuscolo;
+    *char_1 = b->char_1 + 32;
+    *char_2 = b->char_2 - 32;
     
     send_values(char_1, char_2, queue);
 
@@ -83,8 +83,8 @@ void scrivi_buffer(buffer *b, int sem_id, char char_1, char char_2) {
     printf("[%d] Scrittura buffer: char_1 = %c, char_2 = %c\n", getpid(), char_1, char_2);
 
     /* TODO: SCRITTURA dei caratteri sul buffer condiviso */
-    b->car_minuscolo = char_1;
-    b->car_maiuscolo = char_2;
+    b->char_1 = char_1;
+    b->char_2 = char_2;
 
     /* TODO: Fine scrittura */
 

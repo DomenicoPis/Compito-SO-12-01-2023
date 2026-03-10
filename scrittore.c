@@ -35,8 +35,8 @@ int main()
 
     for(int i=0; i<NUMERO_SCRITTURE; i++) {
 
-        char val_1 = b->car_minuscolo;
-        char val_2 = b->car_minuscolo;
+        char val_1 = 'A' + (rand() % 26);
+        char val_2 = 'a' + (rand() % 26);
 
         scrivi_buffer(b, sem_id, val_1, val_2);
     }

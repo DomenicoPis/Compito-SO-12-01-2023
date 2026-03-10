@@ -18,8 +18,8 @@
 
 typedef struct {
     /* TODO: definire i campi del buffer condiviso e le varibili di sincronizzazione */
-    char car_minuscolo;
-    char car_maiuscolo;
+    char char_1;
+    char char_2;
     int num_lettori;
     int num_scrittori;
 

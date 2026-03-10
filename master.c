@@ -44,8 +44,8 @@ int main() {
 
     b->num_lettori = 0;
     b->num_scrittori = 0;
-    b->car_minuscolo = 0;
-    b->car_maiuscolo = 0;
+    b->char_1 = 0;
+    b->char_2 = 0;
 
     printf("[%d] Creazione semafori\n", getpid());
 
@@ -134,15 +134,17 @@ int main() {
     /* TODO: attendere la ricezione dei messaggi da parte dei lettori e stamparli a video */
 
     Messaggio m;
+    int totale_messaggi = NUM_LETTORI * NUMERO_LETTURE; // 5 lettori * 5 letture = 25 messaggi
 
-    err = msgrcv(queue, &m, sizeof(Messaggio) - sizeof(long), 1, 0);
-    if(err < 0){
-        perror("errore msgrcv");
-        exit(1);
-    }
+    for (int i = 0; i < totale_messaggi; i++) {
+        err = msgrcv(queue, &m, sizeof(Messaggio) - sizeof(long), 1, 0);
+        if(err < 0){
+            perror("errore msgrcv");
+            exit(1);
+        }
 
-    m.carattere_minuscolo = b->car_minuscolo;
-    m.carattere_maiuscolo = b->car_maiuscolo;
+    m.carattere_minuscolo = b->char_1;
+    m.carattere_maiuscolo = b->char_2;
     
     printf("[%d] In attesa di terminazione dei processi\n", getpid());
 

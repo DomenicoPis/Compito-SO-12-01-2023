@@ -52,15 +52,13 @@ int main()
 
     for(int i=0; i<NUMERO_LETTURE; i++) {
 
-        char val_1 = b->car_minuscolo;
-        char val_2 = b->car_maiuscolo;
+        char val_1 = 0;
+        char val_2 = 0;
 
         leggi_buffer(b, sem_id, &val_1, &val_2, queue);
         
         
     }
-
-
 
     return 0;
 
