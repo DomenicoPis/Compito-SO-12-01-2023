@@ -143,6 +143,8 @@ int main() {
             exit(1);
         }
 
+    }
+        
     m.carattere_minuscolo = b->char_1;
     m.carattere_maiuscolo = b->char_2;
     
